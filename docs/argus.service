@@ -1,0 +1,29 @@
+[Unit]
+Description=ARGUS NimbusSOC console
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=argus
+Group=argus
+WorkingDirectory=/opt/argus/current
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node --env-file=/etc/argus/argus.env backend/server.ts
+Restart=on-failure
+RestartSec=5
+StateDirectory=argus
+StateDirectoryMode=0700
+UMask=0077
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+NoNewPrivileges=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,44 @@
+{
+  "name": "argus",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "node --test backend/*.test.ts",
+    "build": "tsc && vite build frontend",
+    "start": "node --env-file-if-exists=.env backend/server.ts",
+    "admin": "node --env-file-if-exists=.env scripts/admin.ts",
+    "inspect": "node --env-file-if-exists=.env scripts/inspect.ts",
+    "preview": "node scripts/preview.ts",
+    "manager": "node --env-file-if-exists=.env scripts/manager.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@opensearch-project/opensearch": "^3.10.0",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "ipaddr.js": "^2.5.0",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "recharts": "^3.11.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  },
+  "engines": {
+    "node": ">=24.12"
+  },
+  "private": "true"
+}
