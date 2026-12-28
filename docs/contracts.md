@@ -2,7 +2,7 @@
 
 ## OpenSearch
 
-On the application EC2, use a dedicated read-only account scoped to nimbus-triage with search, document get and mapping read permissions. Never use the Wazuh admin account. Set INDEX_URL, INDEX_NAME, INDEX_CA, INDEX_USER and INDEX_PASSWORD in the server environment. TLS verification is always on. Use a certificate with a matching IP SAN for 10.10.0.7 or set the verified private DNS name. TIMEOUT_MS defaults to 6000.
+On the application EC2, use a dedicated read-only account scoped to nimbus-triage with search, document get and mapping read permissions. Never use the Wazuh admin account. Set INDEX_URL, INDEX_NAME, INDEX_CA, INDEX_USER and INDEX_PASSWORD in the server environment. TLS verification is always on. Use a certificate with a matching IP SAN for 100.112.112.92 or set the verified private DNS name. TIMEOUT_MS defaults to 6000.
 
 1. Before enabling live queries, run the inspection command from the deployment guide. It reads the mapping and up to five example documents. Output may contain sensitive data. Review it privately on the host. Do not copy it to Git, browser code or public logs.
 2. Identify each field's location, type, units and meaning. Check samples from multiple alert types. Restrict access to sanitized fields. Supply FIELD_MAP as an absolute path to a JSON object that maps the logical keys below to actual dot-separated property paths. A minimal illustrative file for a hypothetical date field is `{"time":"event.observed_at"}`. Replace that value after inspection. No production paths are assumed.
@@ -29,7 +29,7 @@ Run the private inspection command before setting MANAGER_VERIFIED_VERSION. The 
 
 ## n8n
 
-The existing workflow remains untouched. Keep N8N_RESPONSE_PATH empty unless an approved workflow implements the exact contract below. N8N_URL is the HTTPS origin. Configure N8N_HEALTH_PATH only for an existing unauthenticated read-only endpoint where HTTP 2xx means healthy. The probe does not verify execution. There is no default webhook path. Keep port 5678 internal. N8N_TOKEN is a server-only bearer secret.
+The existing workflow remains untouched. Keep N8N_RESPONSE_PATH empty unless an approved workflow implements the exact contract below. N8N_URL is the n8n origin. If n8n runs on the same EC2 instance, HTTP is allowed only at `http://127.0.0.1`; all non-loopback upstreams require HTTPS with certificate verification. Bind n8n's published port to loopback and keep port 5678 inaccessible externally. Configure N8N_HEALTH_PATH only for an existing unauthenticated read-only endpoint where HTTP 2xx means healthy. The probe does not verify execution. There is no default webhook path. N8N_TOKEN is a server-only bearer secret.
 
 Only unresolved Critical or High observations from the last 24 hours with a valid source are candidates. ALLOW_IPS and DENY_IPS are comma-separated exact IPv4 addresses. A deny takes priority. Only public unicast addresses pass. Empty allowlist disables dispatch. Exclude administrative, service, shared and trusted addresses. The server re-reads the incident and derives the target and action ID at approval and execution. Never send shell fragments. The operator must review evidence before each confirmation.
 

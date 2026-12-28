@@ -1,3 +1,4 @@
+import http, { type IncomingMessage } from "node:http";
 import https from "node:https";
 import { readFileSync } from "node:fs";
 import { check, configured } from "./indexer.ts";
@@ -13,28 +14,25 @@ export function remote(
 ) {
   const origin = new URL(base),
     url = new URL(path, origin);
+  const loopbackHttp = url.protocol === "http:" && url.hostname === "127.0.0.1";
   if (
     !path.startsWith("/") ||
     url.origin !== origin.origin ||
-    url.protocol !== "https:" ||
+    (url.protocol !== "https:" && !loopbackHttp) ||
     url.username ||
     url.password
   )
     throw Error("Invalid endpoint");
   return new Promise<any>((resolve, reject) => {
-    const req = https.request(
-      url,
-      {
+    const options = {
         method,
-        ca: ca ? readFileSync(ca) : undefined,
-        rejectUnauthorized: true,
         signal: AbortSignal.timeout(Number(e.TIMEOUT_MS || 6000)),
         headers: {
           ...(auth ? { Authorization: auth } : {}),
           "Content-Type": "application/json",
         },
       },
-      (res) => {
+      receive = (res: IncomingMessage) => {
         let body = "";
         res.setEncoding("utf8");
         res.on("error", reject);
@@ -53,7 +51,18 @@ export function remote(
           }
         });
       },
-    );
+      req =
+        origin.protocol === "https:"
+          ? https.request(
+              url,
+              {
+                ...options,
+                ca: ca ? readFileSync(ca) : undefined,
+                rejectUnauthorized: true,
+              },
+              receive,
+            )
+          : http.request(url, options, receive);
     req.on("error", reject);
     req.end(payload ? JSON.stringify(payload) : undefined);
   });

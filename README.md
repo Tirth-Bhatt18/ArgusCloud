@@ -2,6 +2,8 @@
 
 A single Node 24 service serves a Vite / React console and authenticated REST API. The browser contacts only ARGUS for data. n8n owns triage and enrichment. ARGUS reads their results through OpenSearch. No database, public signup or initial password.
 
+Only variables prefixed with `VITE_` are eligible for exposure in the browser bundle. Never put credentials or other server configuration in `VITE_` variables; keep them server-side.
+
 ## Run locally
 
 Use Node.js 24.12 or newer in the 24.x series with npm. Extract the archive, enter the argus directory and run the following in a terminal.

@@ -1,6 +1,6 @@
 # Ubuntu EC2 deployment
 
-Use only the application instance at 10.10.0.27. Administer over current Tailscale connections. Keep ARGUS on 127.0.0.1:3000, n8n on its internal port and the separate Wazuh Indexer and Manager on private 10.10.0.7 ports 9200 and 55000. This configuration has no inbound route to the lab. Juice Shop runs on a different host. To identify DVWA's actual published port, inspect the lab locally with `docker ps --format 'table {{.Names}}\t{{.Ports}}'` and `docker port CONTAINER_NAME`. Do not guess it. No lab proxy, DNS change, new instance, NAT, database or security-group change is part of this deployment.
+Use only the application instance at 10.10.0.27. Administer over current Tailscale connections. Keep ARGUS on 127.0.0.1:3000, n8n on its internal port and the separate Wazuh Indexer and Manager on private 100.112.112.92 ports 9200 and 55000. This configuration has no inbound route to the lab. Juice Shop runs on a different host. To identify DVWA's actual published port, inspect the lab locally with `docker ps --format 'table {{.Names}}\t{{.Ports}}'` and `docker port CONTAINER_NAME`. Do not guess it. No lab proxy, DNS change, new instance, NAT, database or security-group change is part of this deployment.
 
 ## 1. Prepare a release
 
