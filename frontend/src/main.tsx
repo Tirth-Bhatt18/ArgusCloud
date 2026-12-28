@@ -59,6 +59,7 @@ import {
 } from "recharts";
 import type { Row } from "../../backend/fixtures";
 const preview = import.meta.env.MODE === "preview";
+const accent = "#1875b9";
 const icons = [
   LayoutDashboard,
   ShieldAlert,
@@ -71,7 +72,7 @@ const icons = [
   Settings,
 ];
 const levels = ["Critical", "High", "Medium", "Low"],
-  colors = ["#ff6276", "#ff9954", "#f5cb53", "#39d6a3", "#5497ff"];
+  colors = ["#c62828", "#f0a000", "#4b91cb", "#008577", "#8a929c"];
 const color = (s: string) => colors[levels.indexOf(s)] || "#94a3b8";
 let csrf = "",
   utc = false;
@@ -142,11 +143,11 @@ function Brand() {
   return (
     <div className="brand">
       <svg width="39" height="42" viewBox="0 0 40 42" fill="none">
-        <path d="M20 2 38 9 35 25 20 40 5 25 2 9Z" fill="#377dff" />
-        <path d="M20 7 33 12 31 23 20 34 9 23 7 12Z" fill="#0e182e" />
-        <path d="M5 19Q20 2 35 19Q20 36 5 19" fill="#72caff" />
-        <circle cx="20" cy="19" r="7" fill="#101c39" />
-        <circle cx="20" cy="19" r="3.8" fill="#488fff" />
+        <path d="M20 2 38 9 35 25 20 40 5 25 2 9Z" fill={accent} />
+        <path d="M20 7 33 12 31 23 20 34 9 23 7 12Z" fill="#e8f0f7" />
+        <path d="M5 19Q20 2 35 19Q20 36 5 19" fill="#159587" />
+        <circle cx="20" cy="19" r="7" fill="#ffffff" />
+        <circle cx="20" cy="19" r="3.8" fill={accent} />
       </svg>
       <div>
         ARGUS<small>NimbusSOC</small>
@@ -186,8 +187,8 @@ function Status({ s }: { s: string }) {
             : s === "Investigating"
               ? colors[2]
               : s === "Open"
-                ? colors[4]
-                : "#98a8bf",
+                ? accent
+                : "#687587",
       }}
     >
       <i />
@@ -297,7 +298,7 @@ function Overview({ hours, open, go }: Props) {
           const Icon = [Layers, OctagonAlert, TriangleAlert, CircleAlert, Info][
               i
             ],
-            c = i ? color(s) : colors[4],
+            c = i ? color(s) : accent,
             v = i ? counts[i - 1].value : d.total;
           return (
             <button
@@ -358,14 +359,14 @@ function Overview({ hours, open, go }: Props) {
                 margin={{ right: 20, left: -17, top: 10, bottom: 0 }}
               >
                 <defs>
-                  <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
-                    <stop stopColor="#367eff" stopOpacity=".44" />
-                    <stop offset="1" stopColor="#367eff" stopOpacity=".015" />
+                  <linearGradient id="trend-fill" x1="0" y1="0" x2="0" y2="1">
+                    <stop stopColor="#1875b9" stopOpacity=".22" />
+                    <stop offset="1" stopColor="#1875b9" stopOpacity=".01" />
                   </linearGradient>
                 </defs>
                 <CartesianGrid
                   vertical={false}
-                  stroke="#273142"
+                  stroke="#d8e0e9"
                   strokeDasharray="4 4"
                 />
                 <XAxis
@@ -387,9 +388,10 @@ function Overview({ hours, open, go }: Props) {
                 />
                 <Tooltip
                   contentStyle={{
-                    background: "#131f31",
-                    border: "1px solid #324157",
-                    borderRadius: 8,
+                    background: "#ffffff",
+                    border: "1px solid #cbd5e1",
+                    borderRadius: 4,
+                    color: "#202b38",
                   }}
                   labelFormatter={(k) =>
                     stamp(new Date(Number(k)).toISOString())
@@ -399,9 +401,9 @@ function Overview({ hours, open, go }: Props) {
                   type="monotone"
                   name="Incidents"
                   dataKey="value"
-                  stroke="#5497ff"
+                  stroke={accent}
                   strokeWidth={2.6}
-                  fill="url(#blue)"
+                  fill="url(#trend-fill)"
                   isAnimationActive={false}
                 />
               </AreaChart>

@@ -1,19 +1,21 @@
 @import "tailwindcss";
 body {
-  color: white;
+  color: #202b38;
 }
 :root {
-  color-scheme: dark;
-  --line: #242e3e;
-  --dim: #95a4bb;
-  --blue: #70aaff;
-  --panel: #101824;
+  color-scheme: light;
+  --line: #d5dce5;
+  --dim: #687587;
+  --accent: #1875b9;
+  --panel: #ffffff;
+  --surface: #f5f7fa;
   font-family: Inter, "Segoe UI", Arial, sans-serif;
   font-size: 14px;
-  color: #eaf0fa;
+  color: #202b38;
 }
 body {
   color: inherit;
+  background: #ffffff;
 }
 button,
 select,
@@ -43,8 +45,12 @@ h2,
 }
 button:hover,
 a:hover {
+  color: #155f98;
+  filter: brightness(0.97);
+}
+.refresh:hover,
+.primary:hover {
   color: white;
-  filter: brightness(1.23);
 }
 button:disabled {
   opacity: 0.38;
@@ -54,7 +60,7 @@ aside {
   width: 226px;
   position: fixed;
   inset: 0 auto 0 0;
-  background: #0c131f;
+  background: #f7f9fb;
   border-right: 1px solid var(--line);
   display: flex;
   flex-direction: column;
@@ -96,7 +102,7 @@ h4 {
   letter-spacing: 1.6px;
   font-weight: 600;
   margin: 30px 14px 10px;
-  color: #74849f;
+  color: #718096;
 }
 aside button {
   width: 100%;
@@ -104,19 +110,19 @@ aside button {
   padding: 11px 13px;
   gap: 13px;
   margin: 3px 0;
-  color: #aab7cb;
+  color: #3e4a59;
   font-size: 13.5px;
   font-weight: 500;
 }
 aside button:hover,
 tr[tabindex]:hover,
 .rank:hover {
-  background: #172236;
+  background: #edf2f7;
 }
 .selected {
-  background: #172e52;
-  color: #79afff;
-  box-shadow: inset 3px 0 #458eff;
+  background: #e5f1fb;
+  color: #1769a8;
+  box-shadow: inset 3px 0 var(--accent);
 }
 footer {
   margin-top: auto;
@@ -132,15 +138,15 @@ footer button {
 .avatar {
   padding: 8px;
   border-radius: 50%;
-  background: #1a345c;
-  color: #8bbeff;
+  background: #e2edf6;
+  color: #1769a8;
   font-weight: 600;
 }
 header {
   height: 61px;
   border-bottom: 1px solid var(--line);
   padding: 0 32px;
-  background: #0c131ed9;
+  background: #ffffff;
   font-size: 13px;
   gap: 14px;
 }
@@ -160,9 +166,9 @@ header button {
   white-space: nowrap;
 }
 .mock {
-  background: #f2b74e10;
-  color: #efbd68;
-  border: 1px solid #edb35733;
+  background: #fff7e5;
+  color: #8b5b00;
+  border: 1px solid #f0d28e;
 }
 .clock {
   font-size: 12px;
@@ -202,10 +208,10 @@ input,
 .primary {
   font-size: 13px;
   padding: 9px 13px;
-  border: 1px solid #2a3649;
-  background: #121c2b;
-  border-radius: 7px;
-  color: #dce5f4;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  border-radius: 4px;
+  color: #263445;
 }
 .range select {
   padding: 0;
@@ -214,15 +220,16 @@ input,
 }
 .refresh,
 .primary {
-  background: #2669e6;
+  background: #1673b9;
   color: white;
-  border-color: #4180f3;
+  border-color: #1269a9;
 }
 .panel,
 article {
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 11px;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px #26344512;
   min-width: 0;
   overflow: hidden;
 }
@@ -242,7 +249,7 @@ article {
 .metric div {
   font-size: 13px;
   font-weight: 500;
-  color: #b8c5d8;
+  color: #536174;
   gap: 9px;
   margin-bottom: 9px;
 }
@@ -269,16 +276,16 @@ article {
   margin: 0 8px 15px;
 }
 .recharts-cartesian-axis-tick-value {
-  fill: #8b9bb3;
+  fill: #687587;
   font-size: 11px;
 }
 .legend {
   font-size: 12px;
   font-weight: 400;
-  color: #acbad0;
+  color: #536174;
 }
 .legend i {
-  color: #508eff;
+  color: var(--accent);
 }
 i {
   display: inline-block;
@@ -311,7 +318,7 @@ i {
 }
 .donut b {
   font-size: 26px;
-  color: white;
+  color: #202b38;
 }
 .key {
   margin: 16px 0;
@@ -337,16 +344,16 @@ table {
   white-space: nowrap;
   text-align: left;
   font-size: 13px;
-  color: #bac7da;
+  color: #3e4a59;
 }
 th,
 td {
   padding: 13px 15px;
-  border-top: 1px solid #202a39;
+  border-top: 1px solid #e2e7ed;
 }
 th {
   font-size: 12px;
-  background: #141e2d;
+  background: #f3f6f9;
   font-weight: 500;
   padding-block: 11px;
 }
@@ -361,10 +368,10 @@ td:first-child {
     monospace;
 }
 .white {
-  color: #e7edf8;
+  color: #202b38;
 }
 .link {
-  color: var(--blue);
+  color: #1769a8;
   font-weight: 500;
 }
 h2 button {
@@ -392,7 +399,7 @@ h2 button {
   bottom: 0;
   left: 0;
   height: 3px;
-  background: #518ffb;
+  background: var(--accent);
   border-radius: 4px;
 }
 p,
@@ -400,7 +407,7 @@ p,
 .blank,
 details {
   padding: 12px 20px;
-  color: #b0bed1;
+  color: #536174;
   font-size: 13px;
   overflow-wrap: anywhere;
 }
@@ -418,7 +425,7 @@ details {
 .shade {
   position: fixed;
   inset: 0;
-  background: #020611aa;
+  background: #15202e66;
   z-index: 5;
 }
 article {
@@ -429,7 +436,7 @@ article {
   border-radius: 0;
 }
 article > h2:first-child {
-  background: #182436;
+  background: #f3f6f9;
   position: sticky;
   top: 0;
   z-index: 2;
@@ -450,7 +457,7 @@ article p {
 }
 article b {
   display: block;
-  color: white;
+  color: #202b38;
   font-weight: 500;
   margin-bottom: 3px;
 }
@@ -458,7 +465,8 @@ pre {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   padding: 16px;
-  background: #090e17;
+  background: #f3f5f7;
+  color: #263445;
 }
 .menu aside {
   display: none;
@@ -555,7 +563,7 @@ pre {
   margin-left: auto;
 }
 .event {
-  border-left: 1px solid #354358;
+  border-left: 1px solid #cbd5e1;
   padding: 12px 0 12px 15px;
   margin-bottom: 0;
 }
@@ -569,7 +577,7 @@ pre {
   min-height: 100vh;
   display: grid;
   place-items: center;
-  background: radial-gradient(ellipse at top, #142745, transparent 70%);
+  background: radial-gradient(ellipse at top, #eaf3fa, transparent 70%);
 }
 .login form {
   width: min(400px, 92vw);
