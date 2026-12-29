@@ -666,7 +666,8 @@ function Detail({
   open: Open;
 }) {
   const data = useData("incidents/" + encodeURIComponent(id)),
-    related = useData("incidents/" + encodeURIComponent(id) + "/related");
+    related = useData("incidents/" + encodeURIComponent(id) + "/related"),
+    timeline = useData("incidents/" + encodeURIComponent(id) + "/events");
   const r = data.data as Row;
   useEffect(() => {
     const f = (e: KeyboardEvent) => {
@@ -723,6 +724,18 @@ function Detail({
                 ))}
               </section>
             ))}
+            <h2>Attack timeline</h2>
+            {timeline.data ? (
+              timeline.data.items.map((x: Row) => (
+                <p key={x.id}>
+                  <b>{stamp(x.timestamp)}</b>
+                  Rule {x.rule_id} (level {x.rule_level}) · {x.rule_description}
+                  {x.source_ip ? " · " + x.source_ip : ""}
+                </p>
+              ))
+            ) : (
+              <Wait r={timeline} />
+            )}
             <h2>MITRE ATT&CK & intelligence</h2>
             <p>
               {r.tactic || "Unknown"} · <Technique r={r} />

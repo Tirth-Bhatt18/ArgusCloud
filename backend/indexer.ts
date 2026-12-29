@@ -206,6 +206,25 @@ export async function query(path: string, q: Row) {
     ),
   };
 }
+export async function events(id: string) {
+  const data: any = (
+    await db().search({
+      index: e.INDEX_EVENTS_NAME || "nimbus-events",
+      body: {
+        size: 200,
+        query: { term: { incident_id: id } },
+        sort: [{ timestamp: "asc" }],
+        _source: ["timestamp", "rule_id", "rule_description", "rule_level", "source_ip", "full_log"],
+      },
+    })
+  ).body;
+  return data.hits.hits.map((h: any) => ({
+    id: h._id,
+    ...Object.fromEntries(
+      Object.entries(h._source).map(([k, v]) => [k, clean(v)]),
+    ),
+  }));
+}
 function clean(value: unknown): string {
   const text =
     typeof value === "object"

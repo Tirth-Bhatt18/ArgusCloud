@@ -1,10 +1,18 @@
 import express from "express";
 import { isIP } from "node:net";
 import { fixtures, type Row, levels } from "./fixtures.ts";
-import { query } from "./indexer.ts";
+import { query, events } from "./indexer.ts";
 export const router = express.Router();
 export const read = async (p: string, q: Row = {}) =>
   process.env.MODE === "mock" ? fixtures(p, q) : query(p, q);
+router.get("/incidents/:id/events", async (req, res) => {
+  const id = String(req.params.id);
+  if (!/^[\w.:-]{1,200}$/.test(id))
+    return res.status(400).json({ error: "Invalid incident id" });
+  res.json({
+    data: { items: process.env.MODE === "mock" ? [] : await events(id) },
+  });
+});
 router.get(
   [
     "/dashboard/summary",
